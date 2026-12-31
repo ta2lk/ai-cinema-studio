@@ -1,37 +1,27 @@
-# AI CINEMA STUDIO — Phase 1 foundation
+# TA2LK CINEMA STUDIO
 
-Arabic-first, mobile-friendly foundation for an AI filmmaking and editing studio.
+Arabic-first AI filmmaking workspace.
 
-## Implemented
-- Responsive Arabic RTL studio dashboard.
-- Director prompt validation in the browser and API (maximum 2,000 characters).
-- Clearly labelled demo scene outline. It does **not** call an AI model or generate video.
-- Local media import for image, video, and audio files, with a 100 MB per-file limit.
-- Browser-only media previews in the editor for image, video, and audio.
-- Media removal and object-URL cleanup when items are removed or the page is closed.
-- Clear disclosure that imported media is not uploaded and project data is not persisted.
+## First working capability: AI Director
 
-## Known limitations
-- No AI provider is connected.
-- No actual video generation, timeline editing, transitions, audio mixing, rendering, or MP4 export.
-- Projects and media are not saved to a server or synchronized between devices.
-- Media previews use temporary browser object URLs and disappear when the page session ends.
+This branch adds a real server-side call to an OpenAI-compatible Chat Completions model. It converts a film idea into a structured 4–8 scene production breakdown, including standalone visual-generation prompts, camera, lighting, audio, and transition notes.
 
-## Run
-Requires Node.js 20.9+.
+### Required environment variables
 
-```bash
-npm install
-npm run dev
-```
+- `OPENAI_API_KEY` — required secret.
+- `OPENAI_MODEL` — optional; defaults to `gpt-4o-mini`.
+- `OPENAI_BASE_URL` — optional; defaults to `https://api.openai.com/v1`. Must expose an OpenAI-compatible `/chat/completions` endpoint.
 
-Open http://localhost:3000.
+Local development: copy `.env.example` to `.env.local` and add your own key.
+Vercel: Project → Settings → Environment Variables → add the variables → redeploy.
 
-## Next engineering milestones
-1. Add durable project storage and authentication.
-2. Add a server-side AI director adapter with secure provider credentials.
-3. Add video-generation provider adapters and asynchronous job tracking.
-4. Build a real multi-track editor and FFmpeg rendering worker.
-5. Add captions, audio mixing, export presets, and downloadable MP4 output.
+The API key is read only on the server. Never put it in a `NEXT_PUBLIC_` variable or browser code.
 
-Never expose provider API keys in browser code. Store them as server environment variables. Do not advertise generation or export until the connected engines are implemented and tested.
+## Not yet implemented
+
+- Image/video generation jobs and persistent asset storage.
+- User accounts and durable project database.
+- Multi-track timeline, trimming, transitions, audio mixing, FFmpeg rendering, MP4 export.
+- Voice generation and subtitle timing.
+
+These features must not be advertised as available until implemented and tested.
