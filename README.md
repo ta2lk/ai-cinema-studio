@@ -1,32 +1,41 @@
-# AI CINEMA STUDIO — Phase 1
+# AI CINEMA STUDIO — Production Workspace
+Arabic-first filmmaking workspace built with Next.js App Router and React.
 
-Arabic-first, mobile-friendly foundation for an AI filmmaking and editing studio.
-
-## Included
-- Responsive Arabic RTL studio dashboard.
-- Studio, projects, editor, and media-library sections.
-- Local browser previews for media selected from the device.
-- Starter director endpoint that returns a clearly labelled demo scene outline. It does not call an AI model or generate video.
-- Initial editing workspace UI; real timeline editing and export are not implemented yet.
+## Current capabilities
+- Responsive Arabic RTL production dashboard and mobile navigation.
+- Director workspace with editable storyboard cards and scene metadata.
+- AI scene planning through an OpenAI-compatible Chat Completions endpoint.
+- Multi-track timeline for imported video, image, and audio assets.
+- Native browser media preview and add/remove clips.
+- Project metadata and edit decisions autosaved to browser localStorage.
 
 ## Run
 Requires Node.js 20.9+.
-
-```bash
+\`\`\`bash
 npm install
 npm run dev
-```
+\`\`\`
 
-Open http://localhost:3000.
+## AI director setup
+Configure server-side environment variables:
+- OPENAI_API_KEY (required secret)
+- OPENAI_BASE_URL (optional; defaults to https://api.openai.com/v1)
+- OPENAI_MODEL (optional; defaults to gpt-4.1-mini)
 
-## Deployment
-Import this repository into Vercel. No provider keys are needed for this phase.
+Never expose provider keys in browser code or commit them to Git. Without a key, the endpoint returns a setup message instead of pretending to generate an AI storyboard.
+
+## Current limitations
+- Media files use browser object URLs and may need re-import after reload. No cloud upload yet.
+- Project metadata is saved only in the current browser. Cross-device sync requires authentication and a database.
+- Timeline is an interactive assembly workspace, not yet a frame-accurate nonlinear editor.
+- Final MP4 rendering/export is not implemented. A production render pipeline should use Remotion and/or FFmpeg with a background worker.
+- AI video generation requires a video provider, billing account, secure key storage, and job polling workflow.
 
 ## Roadmap
-1. Connect a text-model provider to the director endpoint.
-2. Add authenticated project storage and secure media uploads.
-3. Integrate a video-generation provider through a server-side adapter.
-4. Implement a real multi-track editor and FFmpeg rendering worker.
-5. Add audio, captions, color pipeline, job progress, and MP4 exports.
+1. Authentication and durable project storage (Postgres + object storage).
+2. Video provider adapter with queue jobs, cost estimates, retries, and status polling.
+3. Remotion/FFmpeg rendering workers.
+4. Frame-accurate editing, transitions, captions, audio mixing, and export presets.
+5. Signed uploads, asset lifecycle, background processing, and monitoring.
 
-Never expose provider API keys in browser code. Store them as encrypted server environment variables. Video generation and 1080p/4K export are not available until their engines are integrated and tested.
+All provider calls must remain server-side. Never put secrets in NEXT_PUBLIC_* variables.
